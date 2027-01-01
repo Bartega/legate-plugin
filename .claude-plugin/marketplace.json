@@ -1,12 +1,15 @@
 {
   "name": "legate",
-  "description": "Push content drafts into your Legate board from Claude Code.",
-  "owner": { "name": "Bartega", "url": "https://legate.social" },
+  "description": "Run Legate from Claude Code: study competitors on X, plan, write in each account's voice, ask for review, schedule what a person approved, and read how posts did.",
+  "owner": {
+    "name": "Bartega",
+    "url": "https://legate.social"
+  },
   "plugins": [
     {
       "name": "legate",
       "source": "./legate",
-      "description": "Push content drafts into your Legate board from Claude Code (bundles the Legate MCP server, a /legate-draft command, and a drafting skill)."
+      "description": "Run Legate from Claude Code: study competitors on X, plan, write in each account's voice, ask for review, schedule what a person approved, and read how posts did. Bundles the Legate MCP server, a /legate-draft command and a drafting skill."
     }
   ]
 }

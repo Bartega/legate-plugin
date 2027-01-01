@@ -1,49 +1,46 @@
 # Legate plugin for Claude Code
 
-One-click(ish) integration that lets you draft content and send it straight to your [Legate](https://legate.social) board from Claude Code. Bundles:
+Run [Legate](https://legate.social) from Claude Code: study competitors on X, plan, write in each account's voice, ask for review, schedule what was approved, and read how posts did. A person approves every post in Legate. No key can.
 
-- the **Legate MCP server** (the `create_draft`, `list_accounts`, `list_campaigns` tools),
-- a **`/legate-draft`** slash command,
-- a **drafting-for-legate** skill so Claude knows the board model and defaults.
+It has:
+
+- the **Legate MCP server**, with every tool listed at [legate.social/developers](https://legate.social/developers)
+- a **`/legate-draft`** command
+- a **drafting-for-legate** skill, so that Claude reads the account's voice guide first and knows where drafts go
 
 ## Install
 
-1. Create an API key: **legate.social → Team → API keys → Create key** (copy it — shown once; looks like `legate_sk_…`).
-2. Add the plugin's marketplace, then install:
+1. In Legate, open **Settings, Team, API keys** and make a key. Choose Read and write. It is shown once.
+2. In Claude Code:
 
-```bash
-/plugin marketplace add Bartega/legate-plugin     # or a local path to this folder
+```
+/plugin marketplace add Bartega/legate-plugin
 /plugin install legate@legate
 ```
 
-You'll be prompted for your API key at install (stored by Claude Code, sent as the `Authorization` header to the hosted MCP server).
-
-### Try it locally first (no marketplace)
-
-```bash
-claude --plugin-dir /path/to/legate-plugin/legate
-```
-
-This loads the plugin for one session so you can test `/legate-draft` and the tools. (Point `--plugin-dir` at the inner `legate/` folder — the one containing `.claude-plugin/plugin.json` — not the marketplace root.)
+It asks for the key when you install it. Claude Code keeps it, and sends it only to legate.social.
 
 ## Use
 
 ```
-/legate-draft a teaser about Arcline 2.0, for @arcline on the launch-week campaign
+/legate-draft a teaser about Arcline 2.0, for @arcline on the Launch week campaign
 ```
 
-or just talk to Claude — "draft this and put it in my Legate inbox" — and it will use the tools. Omit an account/campaign and the draft lands in your **scratch inbox**; name both and it goes straight into that board column.
+Or ask in your own words: "Read our voice guide for @arcline, see what our competitors posted this week, and draft three posts for Launch week. Ask Maya to review them."
 
-## Alternative: no plugin
-
-The same MCP server is hosted, so you can skip the plugin entirely:
+## Without the plugin
 
 ```bash
-claude mcp add --transport http legate https://legate.social/api/mcp \
-  --header "Authorization: Bearer legate_sk_..."
+claude mcp add --transport http legate https://legate.social/api/mcp --header "Authorization: Bearer legate_sk_..."
 ```
 
-## Notes
+## Good to know
 
-- Nothing is ever posted publicly — Legate is a drafting board. The tools only create cards.
-- Keys are workspace-scoped and revocable in **Team → API keys**.
+- A key works in one space, for as long as the person who made it is in that space. Revoke it in **Settings, Team, API keys**.
+- It can't approve a post, delete a draft, a campaign or an account, or touch members, billing or connected accounts.
+
+## Try a change to this plugin
+
+```bash
+claude --plugin-dir /path/to/legate-plugin/legate
+```

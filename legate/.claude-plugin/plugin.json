@@ -1,24 +1,34 @@
 {
   "name": "legate",
   "displayName": "Legate",
-  "description": "Push content drafts straight into your Legate board from Claude Code — bundles the Legate MCP server, a /legate-draft command, and a drafting skill.",
-  "version": "1.0.1",
-  "author": { "name": "Bartega", "url": "https://legate.social" },
-  "homepage": "https://legate.social",
-  "keywords": ["legate", "content", "drafting", "mcp"],
+  "description": "Run Legate from Claude Code: study competitors on X, plan, write in each account's voice, ask for review, schedule what a person approved, and read how posts did. Bundles the Legate MCP server, a /legate-draft command and a drafting skill.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Bartega",
+    "url": "https://legate.social"
+  },
+  "homepage": "https://legate.social/developers",
+  "keywords": [
+    "legate",
+    "content",
+    "drafting",
+    "mcp"
+  ],
   "license": "MIT",
   "userConfig": {
     "apiKey": {
       "type": "string",
       "title": "Legate API key",
-      "description": "Create one at legate.social → Team → API keys. Looks like legate_sk_…"
+      "description": "Make one in Legate: Settings, Team, API keys. Looks like legate_sk_..."
     }
   },
   "mcpServers": {
     "legate": {
       "type": "http",
       "url": "https://legate.social/api/mcp",
-      "headers": { "Authorization": "Bearer ${user_config.apiKey}" }
+      "headers": {
+        "Authorization": "Bearer ${user_config.apiKey}"
+      }
     }
   }
 }
